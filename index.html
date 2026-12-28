@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KeyFluent: iPhone keyboard that translates as you type</title>
+<meta name="description" content="KeyFluent is an iPhone keyboard that translates your messages as you type, in 133 languages, in almost any app. Read and reply to messages, talk face to face, and learn the language as you go. Free to try.">
+<meta property="og:title" content="KeyFluent: iPhone keyboard that translates as you type">
+<meta property="og:description" content="Type the way you always do and send it in another language. 133 languages, in almost any app.">
+<meta property="og:type" content="website">
+<meta name="apple-itunes-app" content="app-id=6772628552">
+<link rel="icon" href="images/icon.png">
+<style>
+:root{color-scheme:light;--blue:#17529c;--deep:#0e3a73;--ink:#14213d;--soft:#46546f;--orange:#f57c00;--sun:#ffa45c;--line:#d5dfec}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Avenir Next","Nunito Sans","Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--blue)}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+h1{font-size:clamp(34px,5.2vw,56px);line-height:1.06;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(27px,3.4vw,40px);line-height:1.12;font-weight:700;text-wrap:balance}
+h3{font-size:20px;line-height:1.3;font-weight:700}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,20px)}
+.in{max-width:1120px;margin-inline:auto}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.5;max-width:34em}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:12px 26px;border-radius:14px;background:var(--orange);color:#1b0e00;font-weight:700;text-decoration:none}
+.btn:hover{background:#ff9124}
+.blue{background:var(--blue);color:#fff}
+.blue .lead,.blue .fine{color:#dce8f8}
+.fine{font-size:15px;color:var(--soft)}
+nav{display:flex;align-items:center;gap:6px 26px;flex-wrap:wrap;padding:18px max(5vw,20px);background:var(--blue)}
+nav a{color:#fff;text-decoration:none;font-weight:600;padding:8px 0}
+nav a:hover{text-decoration:underline}
+.logo{display:flex;align-items:center;gap:12px;font-size:21px;margin-right:auto}
+.logo img{width:42px;border-radius:10px}
+.hero{padding-block:clamp(20px,3vw,44px) 0;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,6vw,90px);align-items:center}
+.hero .copy{display:grid;gap:22px;justify-items:start;padding-bottom:clamp(36px,6vw,90px)}
+.phone{background:#0b1220;padding:9px;border-radius:44px}
+.phone img{border-radius:36px;width:100%}
+.hero .phone{max-width:330px;width:100%;margin-inline:auto;align-self:end;border-radius:44px 44px 0 0;padding-bottom:0}
+.hero .phone div{overflow:hidden;border-radius:36px 36px 0 0}
+.hero .phone img{border-radius:0}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:40px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;gap:8px;align-content:start}
+.steps li::before{content:counter(s);font-size:44px;line-height:1;font-weight:700;color:var(--orange)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
+.stack{display:grid;gap:18px}
+.sky{background:#dbe8f8}
+.shot{border-radius:20px;border:1px solid #b9cde6}
+.talk{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}
+.talk .phone{max-width:280px;margin-inline:auto}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,4vw,52px);margin-top:44px}
+.trio figure{display:grid;gap:14px;max-width:290px;margin-inline:auto}
+figcaption b{display:block}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 56px;margin-top:36px}
+.list dt{font-weight:700;font-size:19px}
+.list dd{color:var(--soft)}
+.price{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,6vw,80px);margin-top:36px}
+.price .big{font-size:clamp(32px,4vw,46px);line-height:1.1;font-weight:700;margin-block:6px 12px}
+.price ul{padding-left:20px;display:grid;gap:6px}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 56px;margin-top:36px}
+.qa div{display:grid;gap:6px;align-content:start}
+.qa p{color:var(--soft)}
+.langs{columns:5 150px;column-gap:28px;padding:0;list-style:none;font-size:15px;margin-top:28px}
+.langs li{break-inside:avoid;padding-block:3px}
+.end{background:var(--deep);color:#fff}
+.end .in{display:grid;gap:22px;justify-items:start}
+footer{background:var(--deep);color:#c9daf0;font-size:15px;padding:0 max(5vw,20px) 40px}
+footer .in{border-top:1px solid #3a639b;padding-top:24px;display:flex;flex-wrap:wrap;gap:8px 26px}
+footer a{color:#fff}
+@media(max-width:820px){
+.hero .in,.two,.talk,.steps,.list,.price,.qa{grid-template-columns:minmax(0,1fr)}
+.hero .copy{padding-bottom:0}
+.hero .phone{max-width:270px}
+.steps{gap:28px}
+.trio{grid-template-columns:minmax(0,1fr);gap:40px}
+nav a:not(.logo){font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "MobileApplication", "name": "KeyFluent", "operatingSystem": "iOS 17.0 or later", "applicationCategory": "UtilitiesApplication", "description": "An iPhone keyboard that translates messages as you type in 133 languages and helps you learn the language you are writing in.", "url": "https://apps.apple.com/us/app/keyfluent/id6772628552", "installUrl": "https://apps.apple.com/us/app/keyfluent/id6772628552", "author": {"@type": "Person", "name": "Stephen Alexander"}, "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Monthly subscription", "price": "4.99", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Annual subscription", "price": "44.99", "priceCurrency": "USD"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does the other person need KeyFluent?", "acceptedAnswer": {"@type": "Answer", "text": "No. You send a normal message, already in their language."}}, {"@type": "Question", "name": "Which apps does it work in?", "acceptedAnswer": {"@type": "Answer", "text": "Almost any app where you can type, including Messages, WhatsApp, Gmail and social media. iPhones switch to Apple’s own keyboard for passwords, and a few apps, such as some banking apps, don’t allow added keyboards."}}, {"@type": "Question", "name": "Is KeyFluent free?", "acceptedAnswer": {"@type": "Answer", "text": "It’s free to download and use. Typing, autocorrect and 10 translated messages a day cost nothing. A subscription removes the daily limit."}}, {"@type": "Question", "name": "Can I translate messages people send me?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Copy the message and open the keyboard. The translation appears above the keys, and your reply goes out in their language."}}, {"@type": "Question", "name": "Can I speak instead of typing?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use the microphone key on your iPhone’s keyboard and KeyFluent translates what you said. For talking in person, the Conversation screen says each line out loud in the other language."}}, {"@type": "Question", "name": "Does it work without internet?", "acceptedAnswer": {"@type": "Answer", "text": "Typing and autocorrect do. Many major languages can also be downloaded so they translate on your iPhone without a connection. The rest need the internet."}}, {"@type": "Question", "name": "Will it help me learn a language?", "acceptedAnswer": {"@type": "Answer", "text": "It’s built to. You see your own messages in the language you’re learning, tap words to see what they mean, and save them as flashcards to practice later."}}, {"@type": "Question", "name": "Why does KeyFluent ask for Full Access?", "acceptedAnswer": {"@type": "Answer", "text": "iPhone keyboards need it to use the internet, and translation does too. Autocorrect, word predictions and your personal dictionary stay on your phone."}}, {"@type": "Question", "name": "What happens to the text I translate?", "acceptedAnswer": {"@type": "Answer", "text": "If your iPhone can’t translate it on its own, the text goes through KeyFluent’s server to Microsoft or Google to be translated. We never sell what you type or use it for ads."}}, {"@type": "Question", "name": "Is there an Android version?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. KeyFluent is for iPhone, with iOS 17 or later."}}]}]</script>
+</head>
+<body>
+<nav aria-label="Main">
+<a class="logo" href="#top"><img src="images/icon.png" alt="" width="42" height="42">KeyFluent</a>
+<a href="#features">Features</a><a href="#price">Price</a><a href="#questions">Questions</a>
+</nav>
+<main id="top">
+<section class="band blue hero"><div class="in">
+<div class="copy">
+<h1>The iPhone keyboard that translates as you type</h1>
+<p class="lead">Write your message the way you always do. KeyFluent shows it in another language right above the keys, ready to send. It works in 133 languages and almost any app.</p>
+<a class="btn" href="https://apps.apple.com/us/app/keyfluent/id6772628552">Get KeyFluent on the App Store</a>
+<p class="fine">Free to try, for iPhone with iOS 17 or later.</p>
+</div>
+<div class="phone"><div><img src="images/keyboard-translation.jpg" width="640" height="1390" alt="A text message in English, Where do you want to meet for lunch, shown in Spanish above the KeyFluent keyboard. Two of the Spanish words are highlighted with their meaning, to eat lunch."></div></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Send a message in another language in three steps</h2>
+<ol class="steps">
+<li><h3>Type like normal</h3><p>Use KeyFluent in Messages, WhatsApp, Gmail, social media, or almost anywhere else you write.</p></li>
+<li><h3>See the translation</h3><p>It appears above the keys while you write. Touch any word to see what it means or hear it.</p></li>
+<li><h3>Tap to swap it in</h3><p>One tap puts the translation in your message. The other person doesn’t need the app.</p></li>
+</ol>
+</div></section>
+
+<section class="band sky" id="features"><div class="in two">
+<div class="stack">
+<h2>Read what they wrote, then answer in their language</h2>
+<p class="lead">Copy a message you can’t read and open the keyboard. The translation is waiting above the keys, and your reply goes out in their language.</p>
+</div>
+<img class="shot" src="images/read-a-message.jpg" width="699" height="406" alt="A message in Russian with its English translation, I understand you sir, shown above the keyboard">
+</div></section>
+
+<section class="band"><div class="in two talk">
+<div class="phone"><img src="images/conversation.jpg" loading="lazy" width="640" height="1390" alt="The Conversation screen, split so two people facing each other can each read their own side"></div>
+<div class="stack">
+<h2>Talk face to face, or point your camera</h2>
+<p class="lead">Set your iPhone between two people and talk. KeyFluent says each line out loud in the other language, and Hands-free mode works out who is speaking.</p>
+<p class="lead">For menus, signs and labels, point the camera and the translation appears right on top of the words.</p>
+</div>
+</div></section>
+
+<section class="band blue"><div class="in">
+<div class="stack"><h2>Learn the language from your own messages</h2>
+<p class="lead">Double-tap a translated word to save it. When you have a spare minute, practice the words you really use.</p></div>
+<div class="trio">
+<figure><div class="phone"><img src="images/flashcard.jpg" loading="lazy" width="640" height="1390" alt="A flashcard for the Spanish verb cocinar, to cook, with an example sentence and verb forms"></div><figcaption><b>Flashcards</b>With example sentences and verb forms.</figcaption></figure>
+<figure><div class="phone"><img src="images/speaking-practice.jpg" loading="lazy" width="640" height="1390" alt="Speaking practice for a Spanish word, marked Sounds right"></div><figcaption><b>Speaking practice</b>Say it out loud and find out if it sounds right.</figcaption></figure>
+<figure><div class="phone"><img src="images/learning-center.jpg" loading="lazy" width="640" height="1390" alt="The Learning Center with flashcards, the Mastery Game and progress"></div><figcaption><b>Learning Center</b>A game, 15 word packs and your progress.</figcaption></figure>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>A good keyboard, even when you’re not translating</h2>
+<dl class="list">
+<div><dt>Autocorrect in 17 languages</dt><dd>It notices which language you’re typing and fixes typos using the words around them.</dd></div>
+<div><dt>Predictions that learn from you</dt><dd>KeyFluent picks up your favorite words and phrases, and keeps them on your phone.</dd></div>
+<div><dt>Swipe typing</dt><dd>Slide your finger across the letters, or tap like always.</dd></div>
+<div><dt>Keys that fit your hands</dt><dd>Three key sizes, and a Tap Map that adjusts to where your fingers land.</dd></div>
+<div><dt>Layouts for other languages</dt><dd>QWERTY, AZERTY, QWERTZ, Nordic and Turkish, plus a row for letters like ą, é and ñ.</dd></div>
+<div><dt>33 color themes</dt><dd>Pick one that suits you, and set your own bubble colors.</dd></div>
+</dl>
+</div></section>
+
+<section class="band sky" id="price"><div class="in">
+<h2>Free to use, with a subscription if you want more</h2>
+<div class="price">
+<div><h3>Free</h3><p class="big">$0</p><ul><li>Typing, autocorrect and themes</li><li>10 translated messages a day</li><li>Conversation and Camera in the languages your iPhone can translate on its own</li></ul></div>
+<div><h3>Subscription</h3><p class="big">$4.99 a month or $44.99 a year</p><ul><li>Unlimited translation in all 133 languages</li><li>Natural, human-like voices</li><li>Free for the first 7 days</li></ul></div>
+</div>
+<p class="fine" style="margin-top:28px">United States prices. The subscription renews automatically until you cancel, which you can do anytime in your App Store settings.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Set it up in three steps</h2>
+<ol class="steps">
+<li><h3>Get the app</h3><p>Download <a href="https://apps.apple.com/us/app/keyfluent/id6772628552">KeyFluent from the App Store</a> and open it.</p></li>
+<li><h3>Add the keyboard</h3><p>In your iPhone’s Settings, go to General, Keyboard, Keyboards, then Add New Keyboard. Choose KeyFluent and turn on Allow Full Access.</p></li>
+<li><h3>Switch to it</h3><p>In any app, hold the globe key and choose KeyFluent. Then pick the language you want to write in.</p></li>
+</ol>
+</div></section>
+
+<section class="band sky" id="questions"><div class="in">
+<h2>Questions people ask</h2>
+<div class="qa">
+<div><h3>Does the other person need KeyFluent?</h3><p>No. You send a normal message, already in their language.</p></div><div><h3>Which apps does it work in?</h3><p>Almost any app where you can type, including Messages, WhatsApp, Gmail and social media. iPhones switch to Apple’s own keyboard for passwords, and a few apps, such as some banking apps, don’t allow added keyboards.</p></div><div><h3>Is KeyFluent free?</h3><p>It’s free to download and use. Typing, autocorrect and 10 translated messages a day cost nothing. A subscription removes the daily limit.</p></div><div><h3>Can I translate messages people send me?</h3><p>Yes. Copy the message and open the keyboard. The translation appears above the keys, and your reply goes out in their language.</p></div><div><h3>Can I speak instead of typing?</h3><p>Yes. Use the microphone key on your iPhone’s keyboard and KeyFluent translates what you said. For talking in person, the Conversation screen says each line out loud in the other language.</p></div><div><h3>Does it work without internet?</h3><p>Typing and autocorrect do. Many major languages can also be downloaded so they translate on your iPhone without a connection. The rest need the internet.</p></div><div><h3>Will it help me learn a language?</h3><p>It’s built to. You see your own messages in the language you’re learning, tap words to see what they mean, and save them as flashcards to practice later.</p></div><div><h3>Why does KeyFluent ask for Full Access?</h3><p>iPhone keyboards need it to use the internet, and translation does too. Autocorrect, word predictions and your personal dictionary stay on your phone.</p></div><div><h3>What happens to the text I translate?</h3><p>If your iPhone can’t translate it on its own, the text goes through KeyFluent’s server to Microsoft or Google to be translated. We never sell what you type or use it for ads.</p></div><div><h3>Is there an Android version?</h3><p>Not yet. KeyFluent is for iPhone, with iOS 17 or later.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="languages"><div class="in">
+<h2>Languages you can translate</h2>
+<ul class="langs"><li>Afrikaans</li><li>Albanian</li><li>Amharic</li><li>Arabic</li><li>Armenian</li><li>Assamese</li><li>Aymara</li><li>Azerbaijani</li><li>Bambara</li><li>Basque</li><li>Belarusian</li><li>Bengali</li><li>Bhojpuri</li><li>Bosnian</li><li>Bulgarian</li><li>Catalan</li><li>Cebuano</li><li>Chichewa</li><li>Chinese (Cantonese)</li><li>Chinese (Mandarin · Simplified)</li><li>Chinese (Mandarin · Traditional)</li><li>Corsican</li><li>Croatian</li><li>Czech</li><li>Danish</li><li>Dhivehi</li><li>Dogri</li><li>Dutch</li><li>English</li><li>Esperanto</li><li>Estonian</li><li>Ewe</li><li>Filipino</li><li>Finnish</li><li>French</li><li>Frisian</li><li>Galician</li><li>Georgian</li><li>German</li><li>Greek</li><li>Guarani</li><li>Gujarati</li><li>Haitian Creole</li><li>Hausa</li><li>Hawaiian</li><li>Hebrew</li><li>Hindi</li><li>Hmong</li><li>Hungarian</li><li>Icelandic</li><li>Igbo</li><li>Ilocano</li><li>Indonesian</li><li>Irish</li><li>Italian</li><li>Japanese</li><li>Javanese</li><li>Kannada</li><li>Kazakh</li><li>Khmer</li><li>Kinyarwanda</li><li>Konkani</li><li>Korean</li><li>Krio</li><li>Kurdish</li><li>Kurdish (Sorani)</li><li>Kyrgyz</li><li>Lao</li><li>Latin</li><li>Latvian</li><li>Lingala</li><li>Lithuanian</li><li>Luganda</li><li>Luxembourgish</li><li>Macedonian</li><li>Maithili</li><li>Malagasy</li><li>Malay</li><li>Malayalam</li><li>Maltese</li><li>Maori</li><li>Marathi</li><li>Meiteilon (Manipuri)</li><li>Mizo</li><li>Mongolian</li><li>Myanmar (Burmese)</li><li>Nepali</li><li>Norwegian</li><li>Odia (Oriya)</li><li>Oromo</li><li>Pashto</li><li>Persian</li><li>Polish</li><li>Portuguese</li><li>Punjabi</li><li>Quechua</li><li>Romanian</li><li>Russian</li><li>Samoan</li><li>Sanskrit</li><li>Scots Gaelic</li><li>Sepedi</li><li>Serbian</li><li>Sesotho</li><li>Shona</li><li>Sindhi</li><li>Sinhala</li><li>Slovak</li><li>Slovenian</li><li>Somali</li><li>Spanish</li><li>Sundanese</li><li>Swahili</li><li>Swedish</li><li>Tajik</li><li>Tamil</li><li>Tatar</li><li>Telugu</li><li>Thai</li><li>Tigrinya</li><li>Tsonga</li><li>Turkish</li><li>Turkmen</li><li>Twi</li><li>Ukrainian</li><li>Urdu</li><li>Uyghur</li><li>Uzbek</li><li>Vietnamese</li><li>Welsh</li><li>Xhosa</li><li>Yiddish</li><li>Yoruba</li><li>Zulu</li></ul>
+</div></section>
+
+<section class="band end"><div class="in">
+<h2>Send your first translated message today</h2>
+<a class="btn" href="https://apps.apple.com/us/app/keyfluent/id6772628552">Get KeyFluent on the App Store</a>
+</div></section>
+</main>
+<footer><div class="in">
+<span>Made by Stephen Alexander</span>
+<a href="mailto:keyfluentsupport@gmail.com">keyfluentsupport@gmail.com</a>
+<a href="https://sites.google.com/view/keyfluent/home">Privacy policy</a>
+<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a>
+</div></footer>
+</body>
+</html>
