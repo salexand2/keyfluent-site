@@ -52,6 +52,7 @@ nav a:hover{text-decoration:underline}
 .hero .phone{max-width:330px;width:100%;margin-inline:auto;align-self:end;border-radius:44px 44px 0 0;padding-bottom:0}
 .hero .phone div{overflow:hidden;border-radius:36px 36px 0 0}
 .hero .phone img{border-radius:0}
+.hero .phone video{display:block;width:100%;height:auto;cursor:pointer}
 .steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:40px;counter-reset:s}
 .steps li{counter-increment:s;display:grid;gap:8px;align-content:start}
 .steps li::before{content:counter(s);font-size:44px;line-height:1;font-weight:700;color:var(--orange)}
@@ -121,7 +122,7 @@ nav a:not(.logo){font-size:14px}
 <a class="btn" href="https://apps.apple.com/us/app/keyfluent/id6772628552">Get KeyFluent on the App Store</a>
 <p class="fine">Free to try, for iPhone with iOS 17 or later.</p>
 </div>
-<div class="phone"><div><img src="images/keyboard-translation.jpg" width="800" height="1616" alt="A text message in English, Where do you want to meet for lunch, shown in Spanish above the KeyFluent keyboard, with a Play button to hear it and an arrows button to swap the translation into the message"></div></div>
+<div class="phone"><div><video id="demo" src="images/typing-translation.mp4" poster="images/typing-translation.jpg" width="640" height="1292" autoplay muted loop playsinline preload="metadata" aria-label="Typing Where do you want to meet for lunch in a text message. The Spanish appears above the KeyFluent keyboard, a long press on two words shows what they mean, and the arrows button swaps the message into Spanish and back."></video></div></div>
 </div></section>
 
 <section class="band" id="features"><div class="in">
@@ -230,5 +231,11 @@ nav a:not(.logo){font-size:14px}
 <a href="https://sites.google.com/view/keyfluent/home">Privacy policy</a>
 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a>
 </div></footer>
+<script>
+// Tap the video to pause or play it. People who turn off motion see a still picture until they tap.
+(function(){var v=document.getElementById('demo');if(!v)return;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.autoplay=false;v.pause()}
+v.addEventListener('click',function(){v.paused?v.play():v.pause()})})();
+</script>
 </body>
 </html>
